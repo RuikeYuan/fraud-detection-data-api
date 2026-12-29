@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Large datasets & generated artifacts
+data/*.csv
+!data/transactions.csv
+fraud-gnn-model/checkpoints/fraud_probs.json
+fraud-gnn-model/checkpoints/stream_predictions.jsonl
+*.log
+!fraud-gnn-model/checkpoints/train.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
