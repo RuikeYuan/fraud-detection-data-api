@@ -1,5 +1,8 @@
 # Real-Time Financial Fraud Detection Platform (GraphSAGE + Redis Streams + Azure AKS)
 
+[![CI/CD](https://github.com/RuikeYuan/fraud-detection-data-api/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/RuikeYuan/fraud-detection-data-api/actions/workflows/ci-cd.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An end-to-end real-time financial fraud detection system combining **PyTorch Geometric Heterogeneous GraphSAGE**, **Redis Streams** for incremental graph construction, **FastAPI** microservices for graph preprocessing and live risk scoring, and **Azure Kubernetes Service (AKS)** infrastructure provisioned via **Azure Bicep**.
 
 > Built on the PaySim financial transaction dataset to detect multi-hop fraud rings (`TRANSFER` / `CASH_OUT` chains) with low-latency stream scoring and cloud-native deployment.
@@ -146,9 +149,14 @@ uvicorn api.main:app --host 0.0.0.0 --port 8001
 
 ---
 
-## Azure AKS Deployment (Bicep + Kubernetes)
+## Azure AKS Deployment & CI/CD (GitHub Actions + Bicep + Kubernetes)
 
-Full deployment instructions are documented in [`docs/AZURE_DEPLOY.md`](docs/AZURE_DEPLOY.md), or run [`deploy.ps1`](deploy.ps1):
+Every push and pull request runs [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml):
+1. **Shift-Left Validation (Zero-key CI)**: Python syntax check, `az bicep build` IaC compilation, strict `kubeconform` Kubernetes manifest validation, and Trivy config scan.
+2. **Container Build & Scan**: Reproducible Docker Buildx build tagged by immutable commit SHA (`${{ github.sha }}`) + Trivy vulnerability scan.
+3. **Conditional CD to AKS**: Automatically deploys Bicep, pushes the immutable image to ACR, applies Kubernetes manifests, and verifies `kubectl rollout status` when repository variable `AZURE_DEPLOY_ENABLED=true` and secret `AZURE_CREDENTIALS` are set.
+
+Manual deployment instructions are also documented in [`docs/AZURE_DEPLOY.md`](docs/AZURE_DEPLOY.md) (or run [`deploy.ps1`](deploy.ps1)):
 
 ```bash
 # 1. Create resource group & provision ACR + AKS (with Managed Identity AcrPull RBAC)
