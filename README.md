@@ -178,3 +178,9 @@ This repository started as a hackathon prototype. Hardening it for a regulated e
 - **Kubernetes Security & Resilience**: Separate lightweight `/healthz` & `/readyz` probes (decoupled from heavy graph endpoints), enforce `runAsNonRoot: true`, `readOnlyRootFilesystem: true`, `drop: ["ALL"]`, `NetworkPolicy`, `HorizontalPodAutoscaler`, and `PodDisruptionBudget`.
 - **Managed State & Secrets**: Replace the single-replica in-cluster Redis Deployment with HA **Azure Cache for Redis** (TLS) and mount runtime secrets via **Azure Key Vault CSI Driver**.
 - **Container Build Hygiene**: Copy `requirements.txt` and install dependencies before copying source code to preserve Docker layer caching, pin base image versions/digests, and run CI vulnerability scanning (Trivy / Microsoft Defender).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
